@@ -1,7 +1,7 @@
 {
   "name": "@bemi-db/prisma",
-  "version": "1.1.0",
-  "description": "Automatic data change tracking for Prisma",
+  "version": "1.1.1",
+  "description": "DEPRECATED: Renamed to @pgstack-io/prisma. Automatic data change tracking for Prisma",
   "main": "dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -13,14 +13,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/BemiHQ/bemi-prisma.git"
+    "url": "https://github.com/pgstack-io/pgstack-prisma.git"
   },
-  "author": "",
+  "author": "Evgeny Li <evgeny@pgstack.io>",
   "license": "LGPL-3.0",
   "bugs": {
-    "url": "https://github.com/BemiHQ/bemi-prisma/issues"
+    "url": "https://github.com/pgstack-io/pgstack-prisma/issues"
   },
-  "homepage": "https://github.com/BemiHQ/bemi-prisma#readme",
+  "homepage": "https://github.com/pgstack-io/pgstack-prisma#readme",
   "dependencies": {
     "@prisma/driver-adapter-utils": "~6.7.0",
     "commander": "^11.1.0",

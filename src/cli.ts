@@ -79,7 +79,7 @@ const generateMigrationFile = async () => {
 
 const program = new Command();
 
-program.name("bemi").description("CLI to Bemi utilities").version("0.2.8");
+program.name("bemi").description("CLI to Bemi utilities").version("1.1.1");
 
 program.
   command("migration:create").

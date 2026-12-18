@@ -7,8 +7,8 @@ import { type ColumnType, ColumnTypeEnum } from '@prisma/driver-adapter-utils'
 import pg from 'pg'
 import { parse as parseArray } from 'postgres-array'
 
-const { types } = pg
-const { builtins: ScalarColumnType, getTypeParser } = types
+const ScalarColumnType: typeof pg.types.builtins = pg.types.builtins
+const { getTypeParser } = pg.types
 
 /**
  * PostgreSQL array column types (not defined in ScalarColumnType).
