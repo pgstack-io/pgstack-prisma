@@ -41,7 +41,7 @@ import {
 // PATCH: end
 
 class PgQueryable<ClientT extends StdClient | TransactionClient> implements SqlQueryable {
-  // PATCH: add Bemi options
+  // PATCH: add PgStack options
   logQueries = false
   injectSqlInContext = false
   transactionPreviousQueries: undefined | SqlQuery[] = undefined
@@ -251,7 +251,7 @@ export class PrismaPgAdapter extends PgQueryable<StdClient> implements SqlDriver
     try {
       const tx = new PgTransaction(conn, options)
 
-      // PATCH: Bemi options
+      // PATCH: PgStack options
       tx.logQueries = this.logQueries
       tx.injectSqlInContext = this.injectSqlInContext
       // PATCH: end
@@ -295,7 +295,7 @@ export class PrismaPgAdapter extends PgQueryable<StdClient> implements SqlDriver
 }
 
 export class PrismaPgAdapterFactory implements SqlMigrationAwareDriverAdapterFactory {
-  // PATCH: add Bemi options
+  // PATCH: add PgStack options
   logQueries = false
   injectSqlInContext = false
   // PATCH: end
@@ -306,7 +306,7 @@ export class PrismaPgAdapterFactory implements SqlMigrationAwareDriverAdapterFac
   constructor(private readonly config: pg.PoolConfig, private readonly options?: PrismaPgOptions) {}
 
   async connect(): Promise<SqlDriverAdapter> {
-    // PATCH: Bemi options
+    // PATCH: PgStack options
     const adapter = new PrismaPgAdapter(new pg.Pool(this.config), this.options, async () => {})
     adapter.logQueries = this.logQueries
     adapter.injectSqlInContext = this.injectSqlInContext
@@ -319,7 +319,7 @@ export class PrismaPgAdapterFactory implements SqlMigrationAwareDriverAdapterFac
     const database = `prisma_migrate_shadow_db_${globalThis.crypto.randomUUID()}`
     await conn.executeScript(`CREATE DATABASE "${database}"`)
 
-    // PATCH: Bemi options
+    // PATCH: PgStack options
     const adapter = new PrismaPgAdapter(new pg.Pool({ ...this.config, database }), undefined, async () => {
       await conn.executeScript(`DROP DATABASE "${database}"`)
       // Note: no need to call dispose here. This callback is run as part of dispose.

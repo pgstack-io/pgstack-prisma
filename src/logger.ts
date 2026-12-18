@@ -10,9 +10,9 @@ export const logger = {
   },
 
   debug: (...args: any[]) => {
-    if (process.env.BEMI_DEBUG === 'true') {
+    if (process.env.PGSTACK_DEBUG === 'true') {
       const [message, ...rest] = args
-      console.log(`>>[Bemi] ${message}`, ...rest);
+      console.log(`>>[PgStack] ${message}`, ...rest);
     }
   },
 }

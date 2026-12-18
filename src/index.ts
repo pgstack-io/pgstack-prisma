@@ -12,7 +12,7 @@ const EXECUTE_OPERATIONS = ["$executeRaw", EXECUTE_RAW_UNSAFE_OPERATION]
 const ASYNC_LOCAL_STORAGE = new AsyncLocalStorage();
 const MAX_CONTEXT_SIZE = 1000000 // ~ 1MB
 
-export const withBemiExtension = <PrismaClientType>(
+export const withPgStackExtension = <PrismaClientType>(
   originalPrisma: PrismaClientType,
   { includeModels = undefined, injectSqlInContext = false }: { includeModels?: string[], injectSqlInContext?: boolean } = {},
 ): PrismaClientType => {
@@ -41,7 +41,7 @@ export const withBemiExtension = <PrismaClientType>(
         }
 
         // There is no context or it's not an object
-        const context = currentBemiContext()
+        const context = currentPgStackContext()
         if (!context || context.constructor !== Object) return query(args)
 
         // Context is too large
@@ -68,21 +68,21 @@ export const withBemiExtension = <PrismaClientType>(
   return prisma as PrismaClientType
 }
 
-export const currentBemiContext = () => {
+export const currentPgStackContext = () => {
   return ASYNC_LOCAL_STORAGE.getStore();
 }
 
-export const setBemiContext = (context: any) => {
+export const setPgStackContext = (context: any) => {
   ASYNC_LOCAL_STORAGE.enterWith(context);
 }
 
-export const mergeBemiContext = (context: any) => {
-  const currentContext = currentBemiContext() || {};
-  setBemiContext({ ...currentContext, ...context });
+export const mergePgStackContext = (context: any) => {
+  const currentContext = currentPgStackContext() || {};
+  setPgStackContext({ ...currentContext, ...context });
 }
 
 // Next.js
-export const bemiMiddleware = (callback: (req: Request) => any) => {
+export const pgStackMiddleware = (callback: (req: Request) => any) => {
   return (req: Request, _res: Response, next: NextFunction) => {
     const context = callback(req);
 
@@ -93,17 +93,17 @@ export const bemiMiddleware = (callback: (req: Request) => any) => {
 };
 
 // Apollo Server
-export const BemiApolloServerPlugin = (callback: (requestContext: any) => any) => {
+export const PgStackApolloServerPlugin = (callback: (requestContext: any) => any) => {
   return {
     async requestDidStart(requestContext: any) {
       const context = callback(requestContext);
-      setBemiContext(context);
+      setPgStackContext(context);
     },
   }
 }
 
 // T3 Stack
-export const bemiTRPCMiddleware = (t: any, callback: (opts: any) => any) => {
+export const pgStackTRPCMiddleware = (t: any, callback: (opts: any) => any) => {
   return t.middleware((opts: any) => {
     const context = callback(opts);
     return ASYNC_LOCAL_STORAGE.run(context, () => {

@@ -1,6 +1,6 @@
 import pg from 'pg'
 
-const SQL_COMMENT_AFFIX = process.env.BEMI_SQL_COMMENT_AFFIX || 'Bemi'
+const SQL_COMMENT_AFFIX = 'PgStack'
 
 export const EMPTY_RESULT = { rowCount: null, fields: [], command: '', oid: 0, rows: [] } as pg.QueryResult
 
